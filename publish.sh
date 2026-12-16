@@ -25,11 +25,11 @@ fi
 
 git add -A
 if git diff --cached --quiet; then
-  echo "ℹ️ 没有待提交的变更"
-else
-  git commit -m "brief: ${DATE}"
+  echo "ℹ️ 没有待提交的变更，无需发布。"
+  exit 0
 fi
 
+git commit -m "brief: ${DATE}"
 git pull --rebase origin "${BRANCH}" || {
   echo "❌ git pull --rebase 失败，请先解决冲突" >&2
   exit 1
