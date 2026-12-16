@@ -433,6 +433,9 @@ def build() -> None:
         raise SystemExit("No dated Markdown briefs found.")
 
     issues = [load_brief(path) for path in paths]
+    for index, issue in enumerate(issues):
+        if issue["issue_no"] == "00":
+            issue["issue_no"] = f"{len(issues) - index:02d}"
 
     for old in OUT.glob("*.html"):
         old.unlink()
